@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi, I am a Frontend Beginner - Personal Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top modern-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                    <span class="logo-emoji me-2">👋</span>
+                    <span class="gradient-text">MySpace</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto fw-medium">
+                        <li class="nav-item"><a class="nav-link px-3" href="#hero">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#portfolio">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#skills">Skills</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- First Screen & Carousel (Native JS) -->
+        <section id="hero" class="hero-section">
+            <div class="custom-carousel-container" id="myCarousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide active">
+                        <img src="assets/images/hero-1.jpg" alt="Workspace">
+                        <div class="carousel-caption-custom">
+                            <h2>Hello, I'm a Frontend Trainee</h2>
+                            <p>This is my first fully hand-coded website</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="assets/images/hero-2.jpg" alt="Code">
+                        <div class="carousel-caption-custom">
+                            <h2>Enjoy the Fun of Coding</h2>
+                            <p>Building my own world line by line</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="assets/images/hero-3.jpg" alt="Responsive">
+                        <div class="carousel-caption-custom">
+                            <h2>Responsive Design Experience</h2>
+                            <p>Try opening this page on your phone</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="assets/images/hero-4.jpg" alt="UI">
+                        <div class="carousel-caption-custom">
+                            <h2>Working Hard on UI Design</h2>
+                            <p>It's not just about functionality, it should also look good</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <video src="assets/videos/hero-video.mp4" muted loop autoplay playsinline></video>
+                        <div class="carousel-caption-custom">
+                            <h2>Multimedia Experiment</h2>
+                            <p>Embedded a native video in the webpage</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn prev-btn" id="carouselPrev">&#10094;</button>
+                <button class="carousel-btn next-btn" id="carouselNext">&#10095;</button>
+                <div class="carousel-indicators-custom" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about" class="container py-6">
+            <article class="row align-items-center bg-white rounded-4 p-4 p-md-5 shadow-sm">
+                <div class="col-md-5 mb-4 mb-md-0">
+                    <img src="assets/images/about.jpg" alt="My Photo" class="img-fluid rounded-4 about-img hover-scale">
+                </div>
+                <div class="col-md-7 ps-md-5">
+                    <h2 class="section-title mb-4">About Me 👨‍💻</h2>
+                    <p class="text-muted lh-lg">Hello! I am a frontend beginner working hard to level up. I used to think building websites was incredibly complex, until I actually got my hands on <strong>HTML, CSS, and JavaScript</strong>, and realized how cool it feels to turn ideas into reality.</p>
+                    <p class="text-muted lh-lg">This website is the "final report" of my recent learning outcomes. From drawing wireframes, to using <strong>Bootstrap</strong> for responsiveness, and finally using <strong>Vue.js</strong> to dynamically render the portfolio, although the code might still be a bit green, it is definitely my first carefully crafted work.</p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary rounded-pill px-4 py-2 me-3">Leave a Message</a>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline-secondary rounded-pill px-4 py-2">Visit my GitHub</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Portfolio Section (Managed by Vue.js) -->
+        <section id="portfolio" class="py-6 bg-light-gray">
+            <div class="container" id="vue-app">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">My Practice Projects 📦</h2>
+                    <p class="text-muted mt-2">Here are some projects I've worked on</p>
+                </div>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+                    <!-- Category Filters -->
+                    <div class="filter-group mb-3 mb-md-0 bg-white p-1 rounded-pill shadow-sm">
+                        <button @click="currentFilter = 'all'" :class="['btn rounded-pill px-4', currentFilter === 'all' ? 'btn-primary' : 'btn-light text-muted']">All</button>
+                        <button @click="currentFilter = 'web'" :class="['btn rounded-pill px-4', currentFilter === 'web' ? 'btn-primary' : 'btn-light text-muted']">Web Dev</button>
+                        <button @click="currentFilter = 'ui'" :class="['btn rounded-pill px-4', currentFilter === 'ui' ? 'btn-primary' : 'btn-light text-muted']">UI Design</button>
+                    </div>
+                    <!-- Search Box -->
+                    <div class="position-relative w-100 search-box-wrapper" style="max-width: 300px;">
+                        <input type="text" v-model="searchQuery" class="form-control rounded-pill pe-4 shadow-sm border-0" placeholder="Search project name...">
+                        <span v-show="isLoading" class="spinner-border spinner-border-sm text-primary position-absolute top-50 end-0 translate-middle-y me-3" role="status"></span>
+                    </div>
+                </div>
+
+                <!-- Work Grid (CSS Grid) -->
+                <div class="custom-grid mt-4">
+                    <div class="project-item" v-for="project in filteredProjects" :key="project.id">
+                        <div class="card h-100 project-card border-0">
+                            <div class="img-wrapper">
+                                <img :src="project.image" class="card-img-top" :alt="project.title">
+                                <div class="overlay">
+                                    <a :href="project.link" class="btn btn-light rounded-pill">View Details</a>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title fw-bold mb-0">{{ project.title }}</h5>
+                                    <!-- Status Badge -->
+                                    <span v-if="project.status === 'completed'" class="badge bg-success-subtle text-success rounded-pill">Completed</span>
+                                    <span v-else-if="project.status === 'ongoing'" class="badge bg-warning-subtle text-warning rounded-pill">Ongoing</span>
+                                    <span v-else class="badge bg-secondary-subtle text-secondary rounded-pill">Planned</span>
+                                </div>
+                                <p class="card-text text-muted small mt-2">{{ project.desc }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div v-show="filteredProjects.length === 0" class="text-center text-muted py-5 mt-4 bg-white rounded-4 shadow-sm">
+                    <h3 class="fw-normal">📭</h3>
+                    <p class="mb-0">Oops, no matching projects found. Try another keyword?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & FAQ -->
+        <section class="container py-6">
+            <div class="row g-5">
+                <!-- Skills -->
+                <div class="col-lg-6" id="skills">
+                    <h2 class="section-title mb-4">My Skill Tree 🛠️</h2>
+                    <div class="custom-table-wrapper p-4 bg-white">
+                        <table class="table table-borderless align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th class="fw-normal">Skill</th>
+                                    <th class="fw-normal w-50">Proficiency</th>
+                                    <th class="fw-normal text-end">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">HTML5</td>
+                                    <td>
+                                        <div class="progress rounded-pill" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" style="width: 90%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end text-muted small">Proficient</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">CSS3</td>
+                                    <td>
+                                        <div class="progress rounded-pill" style="height: 8px;">
+                                            <div class="progress-bar bg-info" style="width: 80%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end text-muted small">Daily Use</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">JavaScript</td>
+                                    <td>
+                                        <div class="progress rounded-pill" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 70%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end text-muted small">Learning Hard</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">Vue.js</td>
+                                    <td>
+                                        <div class="progress rounded-pill" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 60%;"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end text-muted small">Getting Better</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="col-lg-6" id="faq">
+                    <h2 class="section-title mb-4">FAQ 💬</h2>
+                    <div class="accordion modern-accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="h1">
+                                <button class="accordion-button fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="true">
+                                    Did you code this website yourself?
+                                </button>
+                            </h2>
+                            <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Yes! From the basic HTML skeleton, to the CSS Flexbox/Grid layout, to the JS logic, I coded it all line by line. I also added some Bootstrap to help with responsiveness.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="h2">
+                                <button class="accordion-button collapsed fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                                    How did you make the top carousel?
+                                </button>
+                            </h2>
+                            <div id="c2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    I didn't use any plugins for that. I wrote it by hand using <strong>vanilla JavaScript</strong>. It features auto-play, left/right navigation, and it pauses when you hover over it. I even included a video test inside it.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="h3">
+                                <button class="accordion-button collapsed fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#c3">
+                                    Why use Vue for the portfolio section?
+                                </button>
+                            </h2>
+                            <div id="c3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Because using vanilla JS for searching and filtering requires tedious DOM manipulation. By introducing Vue.js, I only need to change the data state, and the page updates automatically, making the code much cleaner.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="h4">
+                                <button class="accordion-button collapsed fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#c4">
+                                    Does the contact form at the bottom actually work?
+                                </button>
+                            </h2>
+                            <div id="c4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Currently, it's just a frontend simulation. However, I've implemented strict form validation using JS, so if you fill in incorrect information, it will block it and show red error messages!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="py-6 bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Say Hello 💌</h2>
+                    <p class="text-muted mt-2">Feel free to leave any suggestions or just chat here</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <form id="contactForm" class="p-4 p-md-5 rounded-4 shadow-sm bg-light-gray" novalidate>
+                            <div class="mb-4 form-group">
+                                <label for="userName" class="form-label fw-medium text-dark">How should I address you?</label>
+                                <input type="text" class="form-control form-control-lg custom-input rounded-3" id="userName" placeholder="e.g. John Doe" required>
+                                <div class="error-msg">Name is too short, please provide at least 2 characters.</div>
+                            </div>
+                            <div class="mb-4 form-group">
+                                <label for="userEmail" class="form-label fw-medium text-dark">Email Address</label>
+                                <input type="email" class="form-control form-control-lg custom-input rounded-3" id="userEmail" placeholder="Leave an email so I can reply" required>
+                                <div class="error-msg">Oops, the email format doesn't seem right.</div>
+                            </div>
+                            <div class="mb-4 form-group">
+                                <label for="userSubject" class="form-label fw-medium text-dark">What's the topic?</label>
+                                <select class="form-select form-select-lg custom-input rounded-3" id="userSubject" required>
+                                    <option value="" selected disabled>Choose a subject...</option>
+                                    <option value="chat">Just Chatting</option>
+                                    <option value="bug">Found a Bug!</option>
+                                    <option value="job">Job Opportunity</option>
+                                </select>
+                                <div class="error-msg">This field is required.</div>
+                            </div>
+                            <div class="mb-4 form-group">
+                                <label for="userMessage" class="form-label fw-medium text-dark">Your Message</label>
+                                <textarea class="form-control form-control-lg custom-input rounded-3" id="userMessage" rows="4" placeholder="The weather is nice today..." required></textarea>
+                                <div class="error-msg">Please write a bit more, at least 10 characters.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill mt-2 submit-btn shadow-sm">Send! 🚀</button>
+                            <div id="formSuccessMsg" class="alert alert-success mt-4 rounded-3 d-none border-0 text-center">
+                                Received! Thanks for your message, I'll review it soon! 🎉
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-center py-5 border-top">
+        <div class="container">
+            <p class="mb-1 fw-medium text-dark">Made with 💻 & ☕ by Frontend Beginner</p>
+            <p class="text-muted small mb-0">&copy; 2026 MySpace. For final assignment showcase only.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
